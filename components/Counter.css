@@ -1,0 +1,12 @@
+.counterbgColor {
+  background-color: #575252;
+  padding: 10px;
+  border-radius: 5px;
+  color: #333;
+}
+.navbar {
+  background-color: #333;
+  padding: 2px 15px;
+  color: #fff;
+  border: none;
+}

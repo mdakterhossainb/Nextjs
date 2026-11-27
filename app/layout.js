@@ -1,5 +1,7 @@
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import Navbar from "@/components/Navbar";
+import Link from "next/link";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -20,9 +22,30 @@ export default function RootLayout({ children }) {
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased px-11`}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body>
+        <h1 className="text-3xl font-bold text-center my-4">
+          this is from main layout page
+        </h1>
+        <Navbar></Navbar>
+        <nav>
+          <ul className="flex gap-4">
+            <li>
+              <Link href="/">Home</Link>
+            </li>
+            <li>
+              <Link href="/about">About</Link>
+            </li>
+            <li>
+              <Link href="/blog">Blog</Link>
+            </li>
+          </ul>
+        </nav>
+        <hr className="my-4" />
+
+        <div>{children}</div>
+      </body>
     </html>
   );
 }
